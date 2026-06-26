@@ -5,7 +5,7 @@ This document describes the automated CI/CD pipeline for the **Shoe Store** plat
 | Repository | Purpose | URL |
 |------------|---------|-----|
 | `SeyiAyo/shoestore` | Django REST API (Docker) | https://github.com/SeyiAyo/shoestore |
-| `SeyiAyo/shoestore-mobile` | Flutter mobile app | https://github.com/SeyiAyo/shoestore-mobile |
+| `SeyiAyo/shoestore-mobile` | Flutter mobile app | Run `./scripts/bootstrap-mobile-repo.sh` (see below) |
 
 ---
 
