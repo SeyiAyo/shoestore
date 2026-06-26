@@ -1,3 +1,10 @@
 venv
 .vercel
 .env
+__pycache__/
+*.py[cod]
+*.sqlite3
+test_db.sqlite3
+media/
+logs/
+.pytest_cache/
