@@ -24,9 +24,11 @@ from rest_framework_simplejwt.views import (
     TokenVerifyView,
 )
 from store.views.home_views import HomeView
+from store.views.health_views import health_check
 
 urlpatterns = [
     path('', HomeView.as_view(), name='home'),
+    path('api/v1/health/', health_check, name='health'),
     path('admin/', admin.site.urls),
     path('api/users/', include('users.urls')),
     path('api/', include('store.urls')),

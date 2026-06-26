@@ -1,0 +1,17 @@
+__pycache__
+*.py[cod]
+*.sqlite3
+.env
+.venv
+venv
+media
+staticfiles
+logs
+.git
+.github
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+db.sqlite3
+debug.log

@@ -1,0 +1,25 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy backend (placeholder)
+    runs-on: ubuntu-latest
+    if: github.repository == 'SeyiAyo/shoestore'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build production image
+        run: docker build -t shoestore-api:${{ github.sha }} .
+
+      - name: Deployment note
+        run: |
+          echo "Image shoestore-api:${{ github.sha }} built successfully."
+          echo "Wire this job to your container registry and host (Railway, Fly.io, ECS, etc.)."

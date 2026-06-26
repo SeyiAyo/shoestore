@@ -95,28 +95,41 @@ WSGI_APPLICATION = 'shoestore.wsgi.application'
 # Database configuration using dj-database-url
 import dj_database_url
 
-# Construct the pooler URL
-db_url = f"postgresql://postgres.vlcyjeetsziuiwrpegvp:{os.getenv('SUPABASE_DB_PASSWORD')}@aws-0-us-west-1.pooler.supabase.com:6543/postgres"
+if os.environ.get("DATABASE_URL"):
+    DATABASES = {
+        "default": dj_database_url.config(
+            default=os.environ["DATABASE_URL"],
+            conn_max_age=600,
+            ssl_require=False,
+        )
+    }
+elif os.environ.get("DJANGO_TEST") == "true":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "test_db.sqlite3",
+        }
+    }
+else:
+    # Construct the pooler URL (Vercel / Supabase production default)
+    db_url = f"postgresql://postgres.vlcyjeetsziuiwrpegvp:{os.getenv('SUPABASE_DB_PASSWORD')}@aws-0-us-west-1.pooler.supabase.com:6543/postgres"
 
-# Configure database with pooler settings
-DATABASES = {
-    'default': dj_database_url.config(
-        default=db_url,
-        conn_max_age=0,
-        ssl_require=True,
-        engine='django.db.backends.postgresql',
-    )
-}
+    DATABASES = {
+        "default": dj_database_url.config(
+            default=db_url,
+            conn_max_age=0,
+            ssl_require=True,
+            engine="django.db.backends.postgresql",
+        )
+    }
 
-# Ensure SSL and timeout options
-DATABASES['default']['OPTIONS'] = {
-    'sslmode': 'require',
-    'application_name': 'shoestore',
-    'connect_timeout': 10,
-}
+    DATABASES["default"]["OPTIONS"] = {
+        "sslmode": "require",
+        "application_name": "shoestore",
+        "connect_timeout": 10,
+    }
 
-# Force immediate connection closure for serverless
-DATABASES['default']['CONN_MAX_AGE'] = 0
+    DATABASES["default"]["CONN_MAX_AGE"] = 0
 
 
 # Password validation
@@ -173,6 +186,7 @@ WHITENOISE_AUTOREFRESH = True
 
 # Media files
 MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # Security settings for production
 SECURE_SSL_REDIRECT = os.getenv('DJANGO_ENV') == 'production'
